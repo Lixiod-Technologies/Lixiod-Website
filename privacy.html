@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy Policy — Lixiod</title>
+  <meta name="description" content="Unified privacy policy for all Lixiod Technologies services.">
+  <link rel="canonical" href="https://lixiod.fr.eu.org/privacy">
+  <meta property="og:site_name" content="Lixiod">
+  <meta property="og:title" content="Privacy Policy — Lixiod">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://lixiod.fr.eu.org/privacy">
+  <link rel="icon" href="logo.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&display=swap">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="legal.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <nav class="sitenav">
+    <a href="index.html" class="sitenav-brand">Lixiod</a>
+    <div class="sitenav-links">
+      <a href="index.html">Home</a>
+    </div>
+  </nav>
+
+  <main id="main-content">
+    <header class="page-header">
+      <h1>Privacy Policy</h1>
+      <p class="updated">Last updated: 11/08/2026</p>
+    </header>
+
+    <div class="legal-content">
+
+      <section>
+        <h2>Preamble</h2>
+        <p>This Privacy Policy describes, in a thorough and transparent manner, how <strong>Lixiod Technologies</strong> collects, uses, retains and protects the personal data of Users across all of its services. It applies to all services in the Lixiod ecosystem and, together with the <a href="cgu.html">Terms of Use</a>, forms the contractual framework binding the User to Lixiod Technologies.</p>
+        <p>Lixiod Technologies acts as the <strong>data controller</strong> within the meaning of the General Data Protection Regulation (GDPR — EU Regulation 2016/679) for all the data described in this document.</p>
+        <p><strong>Core principle:</strong> Lixiod Technologies applies a <em>Privacy by Design</em> policy. No personal data is collected for commercial, advertising or profiling purposes. No data is sold to third parties.</p>
+      </section>
+      <hr>
+
+      <section>
+        <h2>Article 1 — Data collected per service</h2>
+
+        <h3>1.1 Lixiod Accounts</h3>
+        <p>Lixiod Accounts is the ecosystem's central authentication building block. It collects and retains only the data strictly necessary to manage Users' digital identity:</p>
+        <table>
+          <tr><th>Data</th><th>Purpose</th></tr>
+          <tr><td>Username</td><td>Unique identification within the Lixiod ecosystem</td></tr>
+          <tr><td>Email address</td><td>Account verification, password recovery, security notifications</td></tr>
+          <tr><td>Hashed password</td><td>Authentication — the plaintext password is never stored</td></tr>
+          <tr><td>Encrypted TOTP secret (optional)</td><td>Two-factor authentication via a TOTP app (Proton Authenticator, etc.)</td></tr>
+          <tr><td>Hashed recovery codes (optional)</td><td>Emergency access in case the 2FA device is lost</td></tr>
+          <tr><td>Hashed session token</td><td>Keeping the connection alive between requests</td></tr>
+          <tr><td>Timestamp of account creation and Terms acceptance</td><td>Legal compliance and traceability of consent</td></tr>
+          <tr><td>Account status (active, verified, suspended)</td><td>Access and sanctions management</td></tr>
+        </table>
+        <p>Lixiod Accounts does not collect a date of birth, a phone number, or any data beyond what is listed in this table.</p>
+
+        <h3>1.2 Lixiod Chat</h3>
+        <table>
+          <tr><th>Data</th><th>Purpose</th><th>Encryption</th></tr>
+          <tr><td>User ID and username (provided by Lixiod Accounts)</td><td>Identification within the service</td><td>—</td></tr>
+          <tr><td>Display name, profile picture, banner, bio, status (optional)</td><td>Profile customization visible to contacts</td><td>—</td></tr>
+          <tr><td>Public encryption key</td><td>End-to-end encryption of private and group messages</td><td>Public by nature</td></tr>
+          <tr><td>Encrypted copy of private keys (optional)</td><td>Restoring keys on a new device — unreadable by the server</td><td>E2E (client-side)</td></tr>
+          <tr><td>Private and group messages (encrypted text only)</td><td>Delivery and storage — unreadable by the server</td><td>E2E (client-side)</td></tr>
+          <tr><td>Community room messages (plaintext)</td><td>Display to members, moderation</td><td>Not encrypted</td></tr>
+          <tr><td>Shared files (encrypted content + metadata)</td><td>Transfer between users — content unreadable by the server</td><td>E2E (client-side)</td></tr>
+          <tr><td>Friend lists, blocks, groups, reactions, pinned messages</td><td>Contact and community features</td><td>—</td></tr>
+          <tr><td>Web Push notifications</td><td>Sending notifications without message content</td><td>—</td></tr>
+          <tr><td>Reports (category, reason, possible excerpt)</td><td>Moderation and safety</td><td>—</td></tr>
+        </table>
+        <p><strong>Important:</strong> Lixiod Chat only retrieves the user ID and username from Lixiod Accounts. The email address and any other account attribute are neither requested, read, nor retained by Lixiod Chat.</p>
+
+        <h3>1.3 Lixiod Community</h3>
+        <table>
+          <tr><th>Data</th><th>Purpose</th></tr>
+          <tr><td>Discord OAuth ID</td><td>Authentication and linking of the community account</td></tr>
+          <tr><td>Discord username and avatar (provided by OAuth)</td><td>Display within the community</td></tr>
+          <tr><td>Messages posted in the community</td><td>Display to members, moderation</td></tr>
+          <tr><td>Moderation logs (warnings, sanctions)</td><td>Traceability of moderation actions</td></tr>
+        </table>
+        <p>Lixiod Community only accesses the minimal data transmitted by Discord OAuth (ID, display name, avatar). No additional data from the Discord account is collected.</p>
+
+        <h3>1.4 Lixiod ShareWall</h3>
+        <table>
+          <tr><th>Data</th><th>Purpose</th></tr>
+          <tr><td>Lixiod Accounts ID</td><td>Linking content to an account</td></tr>
+          <tr><td>Published content (text, images)</td><td>Display on the wall, moderation</td></tr>
+          <tr><td>Session token</td><td>Keeping the connection alive</td></tr>
+        </table>
+
+        <h3>1.5 Lixiod LinkMe</h3>
+        <table>
+          <tr><th>Data</th><th>Purpose</th></tr>
+          <tr><td>Lixiod Accounts ID</td><td>Linking the profile to the account</td></tr>
+          <tr><td>Slug (public page URL identifier)</td><td>Public address of the profile page</td></tr>
+          <tr><td>Display name, bio, links (voluntarily provided)</td><td>Public display of the profile page</td></tr>
+          <tr><td>Avatar, background image, custom cursor (optional)</td><td>Visual customization — stored server-side</td></tr>
+          <tr><td>Embedded music URL (optional)</td><td>Music integration on the profile page</td></tr>
+          <tr><td>Theme settings (colors, fonts)</td><td>Visual customization of the profile page</td></tr>
+        </table>
+        <p>The LinkMe profile page is <strong>publicly accessible</strong> by default. All data visible on this page (name, bio, links, avatar) is considered to be deliberately made public by the User.</p>
+
+        <h3>1.6 Lixiod SecureNote</h3>
+        <table>
+          <tr><th>Data</th><th>Purpose</th><th>Encryption</th></tr>
+          <tr><td>Lixiod Accounts ID</td><td>Linking notes to the account</td><td>—</td></tr>
+          <tr><td>Note content (encrypted client-side)</td><td>Storage — unreadable by the server</td><td>E2E (client-side)</td></tr>
+          <tr><td>Note metadata (ID, date, size)</td><td>Management and display of the note list</td><td>—</td></tr>
+        </table>
+        <p><strong>Important:</strong> Note content is encrypted on the User's device before transmission. Lixiod Technologies has no means of decrypting this content. In the event the encryption key is lost, notes are permanently inaccessible, including to Lixiod Technologies.</p>
+
+        <h3>1.7 Lixiod AI</h3>
+        <table>
+          <tr><th>Data</th><th>Purpose</th></tr>
+          <tr><td>Lixiod Accounts ID (if signed in)</td><td>Usage quota management</td></tr>
+          <tr><td>Content of conversations submitted to the model</td><td>Generating responses via the AI model</td></tr>
+        </table>
+        <p>Lixiod AI conversation history is not retained on Lixiod's servers beyond the current session, unless a feature explicitly described as allowing saving is used. Conversations are not used to train AI models.</p>
+      </section>
+      <hr>
+
+      <section>
+        <h2>Article 2 — Data collected by shared infrastructure</h2>
+
+        <h3>2.1 Cloudflare (host and network protection)</h3>
+        <p>All traffic to the Lixiod Services passes through Cloudflare, which collects technical metadata for network security purposes: visitor IP address, user agent (browser and operating system), TLS fingerprint, connection country. This data is processed by Cloudflare in accordance with its own privacy policy (<a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener">www.cloudflare.com/privacypolicy</a>). Lixiod Technologies does not access this data on an individualized basis and does not use it for profiling purposes.</p>
+
+        <h3>2.2 Anti-bot protection (Anubis system)</h3>
+        <p>Some Lixiod services use a validation challenge (<em>proof-of-work</em>) to detect abusive bots. This mechanism does not collect any persistent personal data and does not set tracking cookies.</p>
+      </section>
+      <hr>
+
+      <section>
+        <h2>Article 3 — No commercial data collection</h2>
+        <p>Lixiod Technologies formally commits to:</p>
+        <ul>
+          <li><strong>Never sell</strong> or rent Users' personal data to third parties.</li>
+          <li><strong>Never use</strong> personal data for advertising, commercial profiling or marketing targeting purposes.</li>
+          <li><strong>Never display</strong> targeted or behavioral advertising on any Lixiod service.</li>
+          <li><strong>Never use</strong> Users' content to train artificial intelligence models without explicit consent.</li>
+        </ul>
+      </section>
+      <hr>
+
+      <section>
+        <h2>Article 4 — Retention period</h2>
+        <table>
+          <tr><th>Data</th><th>Retention period</th></tr>
+          <tr><td>Lixiod Accounts data</td><td>Until the account is deleted by the User</td></tr>
+          <tr><td>Session tokens</td><td>Duration of the active session (automatic expiration)</td></tr>
+          <tr><td>Activity logs (security logs)</td><td>Maximum 30 rolling days</td></tr>
+          <tr><td>Private and group Lixiod Chat messages (encrypted)</td><td>Until deleted by the User or account closure</td></tr>
+          <tr><td>Community room messages</td><td>Until deleted by an administrator or community closure</td></tr>
+          <tr><td>Lixiod SecureNote notes (encrypted)</td><td>Until deleted by the User or account closure</td></tr>
+          <tr><td>ShareWall content</td><td>Until deleted by the User or by moderation</td></tr>
+          <tr><td>LinkMe profile and associated media</td><td>Until deleted by the User or account closure</td></tr>
+          <tr><td>Moderation reports</td><td>As long as needed for processing, retained in case of a dispute</td></tr>
+          <tr><td>Single-use email tokens (verification, reset)</td><td>Duration of the token's validity (a few hours), then automatic deletion</td></tr>
+        </table>
+      </section>
+      <hr>
+
+      <section>
+        <h2>Article 5 — Recipients and third-party services</h2>
+        <p>Except for the cases described below, no personal data is transmitted to a third party.</p>
+
+        <h3>5.1 Cloudflare, Inc.</h3>
+        <p>Host and network protection. Processing of technical connection metadata for security purposes exclusively. Headquarters: San Francisco, CA, USA.</p>
+
+        <h3>5.2 Klipy (GIF search — Lixiod Chat)</h3>
+        <p>When a User uses the GIF search feature in Lixiod Chat, the search term is transmitted to the Klipy API <em>from the Lixiod server</em> (not directly from the User's device), so Klipy never receives the User's IP address. This feature is optional and can be disabled.</p>
+
+        <h3>5.3 Web Push notification services</h3>
+        <p>Notification delivery goes through the browser's or operating system's standard push notification infrastructure (Apple APNs, Google FCM, etc.), which only receives the information strictly necessary to deliver the notification (technical identifier, minimal content without message text).</p>
+
+        <h3>5.4 Discord moderation services (Lixiod Chat — reports)</h3>
+        <p>Reports sent by Users in Lixiod Chat are transmitted to the moderation team via a webhook to a dedicated Discord space (yes, we know, it's not very professional), in addition to being stored in the Lixiod database. Only the elements of the report (category, reason, identifiers of the parties involved, possible excerpt of an unencrypted room message) are transmitted.</p>
+
+        <h3>5.5 Discord OAuth (Lixiod Community)</h3>
+        <p>Authentication in Lixiod Community may rely on Discord OAuth. In this case, Discord only transmits to Lixiod Community the User's Discord ID, display name and avatar, as part of the standard OAuth flow. Lixiod Community does not request any additional permission beyond these elements.</p>
+
+        <h3>5.6 Lixiod Accounts identity provider</h3>
+        <p>Authentication for services requiring an account relies on Lixiod Accounts (<code>accounts.lixiod.fr.eu.org</code>), which acts as an OpenID Connect (OIDC) identity provider. Each service only receives the identity token attributes strictly necessary for it to function (at minimum: ID and username).</p>
+      </section>
+      <hr>
+
+      <section>
+        <h2>Article 6 — Cookies and trackers</h2>
+        <p>The Lixiod Services use <strong>no advertising, analytics, or third-party profiling cookies</strong>. Only cookies strictly necessary for technical operation are set:</p>
+        <table>
+          <tr><th>Cookie</th><th>Duration</th><th>Purpose</th></tr>
+          <tr><td>Session cookie (signed, HttpOnly, SameSite=Lax)</td><td>Duration of the session</td><td>Keeping authentication active after login</td></tr>
+          <tr><td>Temporary PKCE cookie (OpenID Connect)</td><td>10 minutes maximum</td><td>Securing the OAuth/OIDC login flow (anti-CSRF)</td></tr>
+          <tr><td>CSRF cookie</td><td>Duration of the session</td><td>Protection against Cross-Site Request Forgery attacks</td></tr>
+        </table>
+        <p>In accordance with Article 82 of the French Data Protection Act (Loi Informatique et Libertés) and CNIL guidelines, these strictly necessary cookies do not require the User's prior consent.</p>
+      </section>
+      <hr>
+
+      <section>
+        <h2>Article 7 — Data security</h2>
+        <p>Lixiod Technologies implements the following technical and organizational measures to protect data:</p>
+        <ul>
+          <li><strong>Encryption in transit:</strong> All communications between Users' devices and Lixiod's servers are encrypted via HTTPS/TLS.</li>
+          <li><strong>End-to-end encryption:</strong> Private messages, group messages, shared files (Lixiod Chat) and notes (Lixiod SecureNote) are encrypted on the User's device before transmission. Lixiod's servers cannot decrypt this content.</li>
+          <li><strong>Password hashing:</strong> Passwords are hashed with a robust key derivation function (bcrypt/argon2). Plaintext passwords are never stored.</li>
+          <li><strong>Secure cookies:</strong> All session cookies are signed, marked <code>HttpOnly</code> and <code>SameSite=Lax</code>, and sent only via HTTPS.</li>
+          <li><strong>Network protection:</strong> Anti-DDoS and anti-bot filtering via Cloudflare and the Anubis system.</li>
+          <li><strong>Rate limiting:</strong> Sensitive operations (login, registration, sending emails) are rate-limited to prevent brute-force attacks.</li>
+          <li><strong>Service isolation:</strong> Each Lixiod service only receives the data strictly necessary for it to function via the OIDC protocol.</li>
+        </ul>
+      </section>
+      <hr>
+
+      <section>
+        <h2>Article 8 — User rights (GDPR)</h2>
+        <p>In accordance with the General Data Protection Regulation (GDPR), the User has the following rights over their personal data:</p>
+        <ul>
+          <li><strong>Right of access:</strong> Obtain confirmation that data concerning them is being processed, and obtain a copy of it.</li>
+          <li><strong>Right to rectification:</strong> Have inaccurate or incomplete data corrected.</li>
+          <li><strong>Right to erasure:</strong> Request the deletion of their data ("right to be forgotten").</li>
+          <li><strong>Right to data portability:</strong> Receive their data in a structured, machine-readable format.</li>
+          <li><strong>Right to object:</strong> Object to the processing of their data in certain cases.</li>
+          <li><strong>Right to restriction of processing:</strong> Request the temporary suspension of the processing of their data.</li>
+        </ul>
+        <p><strong>How to exercise these rights:</strong></p>
+        <ul>
+          <li>Most rights can be exercised directly from the Lixiod account management page at <a href="https://accounts.lixiod.fr.eu.org" target="_blank" rel="noopener">accounts.lixiod.fr.eu.org</a> (modification, account deletion).</li>
+          <li>For any specific request (data export, content deletion within a community, report), contact: <a href="mailto:support@lixiod.fr.eu.org">support@lixiod.fr.eu.org</a>.</li>
+          <li>Lixiod Technologies commits to responding to any request within <strong>30 days</strong> of receipt.</li>
+        </ul>
+        <p>The User also has the right to lodge a complaint with the competent supervisory authority, in France the <strong>Commission Nationale de l'Informatique et des Libertés (CNIL)</strong> — <a href="https://www.cnil.fr" target="_blank" rel="noopener">www.cnil.fr</a>.</p>
+      </section>
+      <hr>
+
+      <section>
+        <h2>Article 9 — International data transfers</h2>
+        <p>Lixiod Technologies primarily hosts its data within the European Union. Some technical providers may be located outside the EU:</p>
+        <ul>
+          <li><strong>Cloudflare, Inc.</strong> (USA) — Data covered by the European Commission's standard contractual clauses (SCCs).</li>
+          <li><strong>Klipy</strong> (GIF search, Lixiod Chat) — Only the search term is transmitted, from the Lixiod server and not from the User's device.</li>
+          <li><strong>Push notification infrastructure</strong> (Apple, Google) — Transmission of the strict minimum necessary to deliver the notification.</li>
+        </ul>
+        <p>These transfers are strictly limited to the data necessary for the feature concerned and never involve encrypted content or profile data unrelated to that feature.</p>
+      </section>
+      <hr>
+
+      <section>
+        <h2>Article 10 — Changes to the Privacy Policy</h2>
+        <p>This Privacy Policy may be updated to reflect the evolution of the Lixiod Services' features or of applicable regulations. The last update date is shown at the top of this document.</p>
+        <p>Any substantial change will be notified to Users via a visible notice on the services concerned. Continuing to use the Lixiod Services after the publication of changes constitutes acceptance of the new terms.</p>
+      </section>
+      <hr>
+
+      <section>
+        <h2>Article 11 — Contact and Data Protection Officer</h2>
+        <p>For any question regarding this Privacy Policy, the exercise of your rights, or the protection of your personal data:</p>
+        <p><strong>Lixiod Technologies</strong><br>
+        Contact: <a href="mailto:support@lixiod.fr.eu.org">support@lixiod.fr.eu.org</a></p>
+        <p>As a small non-profit organization that does not process sensitive data on a large scale, Lixiod Technologies is not required to formally appoint a Data Protection Officer (DPO). Data-related requests are handled directly by the Organization's volunteer team.</p>
+      </section>
+
+    </div>
+  </main>
+
+  <footer>
+    © 2026 Lixiod Technologies
+    <span class="dot">·</span><a href="legal.html">Legal Notice</a>
+    <span class="dot">·</span><a href="cgu.html">Terms of Use</a>
+    <span class="dot">·</span><a href="privacy.html">Privacy</a>
+    <span class="dot">·</span>Non-Profit
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact — Lixiod</title>
+    <link href=logo.png rel=icon type=image/png>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+
+    <link href=style.css rel=stylesheet>
+
+    <meta name="description" content="Contact Lixiod: suggest a project, report an issue, or just say hi.">
+
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://lixiod.fr.eu.org/contact">
+    <meta property="og:title" content="Contact — Lixiod Technologies">
+    <meta property="og:description" content="Suggest a project, report an issue, or just say hi.">
+    <meta property="og:image" content="https://lixiod.fr.eu.org/logo.png">
+    <meta property="og:site_name" content="Lixiod Technologies">
+
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:url" content="https://lixiod.fr.eu.org/contact">
+    <meta name="twitter:title" content="Contact — Lixiod Technologies">
+    <meta name="twitter:description" content="Suggest a project, report an issue, or just say hi.">
+    <meta name="twitter:image" content="https://lixiod.fr.eu.org/logo.png">
+
+    <link rel="canonical" href="https://lixiod.fr.eu.org/contact">
+</head>
+<body>
+
+    <nav class="sitenav">
+        <a href="index.html#top" class="sitenav-brand">Lixiod</a>
+        <div class="sitenav-links">
+            <a href="index.html">Home</a>
+            <a href="contact.html">Contact</a>
+        </div>
+    </nav>
+
+    <header class="hero stars" id="top">
+        <div class="layout" style="grid-template-columns: 1fr; gap: 0;">
+            <main>
+                <h1 class="reveal" style="--d:0s">Contact us</h1>
+                <div class="about">
+                    <p class="reveal" style="--d:.12s">Suggest a project, report an issue, or just say hi. We read everything that comes in.</p>
+                </div>
+            </main>
+        </div>
+    </header>
+
+    <section class="wide" id="contact-form-section">
+        <h2>Send a message</h2>
+
+        <form id="contact-form" class="contact-form" novalidate>
+            <div class="hp-field" aria-hidden="true">
+                <label for="website">Website (optional)</label>
+                <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+            </div>
+
+            <div class="form-row">
+                <label for="name">Username</label>
+                <input type="text" id="name" name="name" maxlength="100" required autocomplete="name">
+            </div>
+
+            <div class="form-row">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" maxlength="200" required autocomplete="email">
+            </div>
+
+            <div class="form-row">
+                <label for="message">Message</label>
+                <textarea id="message" name="message" maxlength="4000" rows="7" required></textarea>
+            </div>
+
+            <button type="submit" class="submit-btn">
+                <span class="btn-label">Send message</span>
+            </button>
+
+            <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
+        </form>
+    </section>
+
+    <footer class="stars">
+        <p>&copy; 2026 Lixiod Technologies by Miaoumap24, Nyxaris, Galaxie, Frog and Zeryx | <a href="cgu.html">Terms of Use</a> · <a href="privacy.html">Privacy Policy</a> · <a href="legal.html">Legal Notice</a></p>
+    </footer>
+
+    <script>
+        const form = document.getElementById('contact-form');
+        const statusEl = document.getElementById('form-status');
+        const submitBtn = form.querySelector('.submit-btn');
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const name = document.getElementById('name').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const message = document.getElementById('message').value.trim();
+            const website = document.getElementById('website').value.trim();
+
+            statusEl.textContent = '';
+            statusEl.classList.remove('is-error', 'is-success');
+
+            if (!name || !email || !message) {
+                statusEl.textContent = 'Please fill in every field.';
+                statusEl.classList.add('is-error');
+                return;
+            }
+
+            submitBtn.disabled = true;
+            submitBtn.classList.add('is-loading');
+            statusEl.textContent = 'Sending…';
+
+            try {
+                const res = await fetch('/api/contact', {
+                    method: 'POST',
+                    headers: { 'content-type': 'application/json' },
+                    body: JSON.stringify({ name, email, message, website })
+                });
+
+                const data = await res.json().catch(() => ({ ok: false }));
+
+                if (res.ok && data.ok) {
+                    statusEl.textContent = 'Message sent — thank you! We\'ll get back to you if needed.';
+                    statusEl.classList.add('is-success');
+                    form.reset();
+                } else {
+                    statusEl.textContent = data.error || 'Something went wrong. Please try again later.';
+                    statusEl.classList.add('is-error');
+                }
+            } catch {
+                statusEl.textContent = 'Network error. Please check your connection and try again.';
+                statusEl.classList.add('is-error');
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.classList.remove('is-loading');
+            }
+        });
+    </script>
+
+</body>
+</html>

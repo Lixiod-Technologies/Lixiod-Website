@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>404 - Page not found | Lixiod</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="logo.png" type="image/png">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@700&display=swap');
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body, html { height: 100%; font-family: 'Poppins', sans-serif; color: #fff; overflow: hidden; }
+    .background {
+      position: fixed; inset: 0; z-index: 0; overflow: hidden;
+      background: #15172b;
+    }
+    .bubble {
+      position: absolute; bottom: -150px;
+      background: rgba(255, 255, 255, 0.15);
+      border-radius: 50%;
+      animation-name: rise;
+      animation-timing-function: linear;
+      animation-iteration-count: infinite;
+    }
+    @keyframes rise {
+      0% { transform: translateY(0) scale(1); opacity: .3; }
+      50% { opacity: .5; }
+      100% { transform: translateY(-110vh) scale(1.5); opacity: 0; }
+    }
+    .container {
+      position: relative; z-index: 10; height: 100vh;
+      display: flex; flex-direction: column; justify-content: center; align-items: center;
+      text-align: center; padding: 20px;
+    }
+    h1 {
+      font-size: 12rem; letter-spacing: .1em;
+      text-shadow: 0 0 20px #5eead4;
+      color: #99f6e4; user-select: none;
+    }
+    h2 { font-size: 2.5rem; margin-bottom: 1.5rem; text-shadow: 0 0 10px #14b8a6; }
+    p { font-size: 1.2rem; max-width: 400px; color: #ccfbf1cc; }
+    a.button {
+      margin-top: 2rem; padding: 15px 40px; font-weight: 700; font-size: 1.1rem;
+      text-decoration: none; color: #0f766e; background: #99f6e4;
+      border-radius: 30px; box-shadow: 0 5px 15px #5eead4cc;
+      transition: background .3s ease, color .3s ease;
+    }
+    a.button:hover, a.button:focus-visible { background: #5eead4; color: #0f172a; }
+    @media (prefers-reduced-motion: reduce) {
+      .bubble { animation: none; opacity: .2; }
+    }
+    @media (max-width: 600px) { h1 { font-size: 6rem; } h2 { font-size: 1.6rem; } }
+  </style>
+</head>
+<body>
+  <div class="background" aria-hidden="true"></div>
+  <div class="container">
+    <h1>404</h1>
+    <h2>Page not found</h2>
+    <p>Sorry, the page you're looking for doesn't exist or has been moved.</p>
+    <a class="button" href="/" aria-label="Retour à l'accueil">Back to Home</a>
+  </div>
+
+  <script>
+    const background = document.querySelector('.background');
+
+    function randomBetween(min, max) {
+      return Math.random() * (max - min) + min;
+    }
+
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      for (let i = 0; i < 30; i++) {
+        const bubble = document.createElement('div');
+        bubble.classList.add('bubble');
+        const size = randomBetween(20, 100);
+        bubble.style.width = size + 'px';
+        bubble.style.height = size + 'px';
+        bubble.style.left = randomBetween(0, 100) + 'vw';
+        bubble.style.animationDuration = randomBetween(10, 30) + 's';
+        bubble.style.animationDelay = (i * 1.5) + 's';
+        background.appendChild(bubble);
+      }
+    }
+  </script>
+</body>
+</html>
